@@ -10,8 +10,12 @@ updates:
         directory: ".github/workflows"
         schedule:
             interval: "weekly"
-            time: "07:00"
+            day: "monday"
+            time: "06:00"
             timezone: "Europe/Oslo"
+        groups:
+            github-actions-patch-oppdateringer:
+                update-types: ["patch"]
         cooldown:
                 exclude: # ikke cooldown for interne pakker
                 - "kartverket/*"
@@ -19,10 +23,14 @@ updates:
         directory: "/"
         schedule:
             interval: "weekly"
-            time: '07:00'
+            day: 'monday'
+            time: '06:00'
             timezone: 'Europe/Oslo'
         registries:
             - github-packages
+        groups:
+            gradle-patch-oppdateringer:
+                update-types: ["patch"]
         cooldown:
             exclude: # ikke cooldown for interne pakker
                 - "no.kartverket.*:*"
