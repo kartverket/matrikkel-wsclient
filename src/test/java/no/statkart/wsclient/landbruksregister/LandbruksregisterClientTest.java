@@ -1,6 +1,6 @@
 package no.statkart.wsclient.landbruksregister;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import mockwebserver3.MockResponse;
 import mockwebserver3.MockWebServer;
 import no.statkart.wsclient.landbruksregister.LandbruksregisterClient.EiendomDTO;
@@ -87,7 +87,7 @@ public class LandbruksregisterClientTest {
     private static MockResponse mockResponse(int statusCode, Object value) throws Exception {
         return new MockResponse.Builder()
             .code(statusCode)
-            .body(new ObjectMapper().writeValueAsString(value))
+            .body(JsonMapper.builder().build().writeValueAsString(value))
             .build();
     }
 }
