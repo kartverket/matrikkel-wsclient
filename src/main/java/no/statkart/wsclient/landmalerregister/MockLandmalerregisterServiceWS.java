@@ -1,9 +1,9 @@
 package no.statkart.wsclient.landmalerregister;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ArrayNode;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.node.ArrayNode;
 import no.statkart.skif.exception.ImplementationException;
 import no.statkart.skif.exception.OperationalException;
 
@@ -48,11 +48,11 @@ public class MockLandmalerregisterServiceWS implements LandmalerregisterServiceW
             InputStream resourceAsStream =
                 getClass().getClassLoader().getResourceAsStream("landmalerregister/mockResponse.json");
             String jsonString = readFromStream(resourceAsStream);
-            final ObjectMapper mapper = new ObjectMapper();
+            final JsonMapper mapper = JsonMapper.builder().build();
 
             try {
                 this.landmaalereArray = (ArrayNode) mapper.readTree(jsonString).get(LandmalerregisterUtil.URL_LANDMALERE_ARRAY);
-            } catch (JsonProcessingException e) {
+            } catch (JacksonException e) {
                 throw new ImplementationException("Noe gikk galt under prosessering av JSON", e);
             }
         }

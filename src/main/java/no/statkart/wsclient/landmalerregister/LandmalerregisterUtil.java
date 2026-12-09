@@ -1,9 +1,9 @@
 package no.statkart.wsclient.landmalerregister;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ArrayNode;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.DeserializationFeature;
+import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.node.ArrayNode;
 import no.statkart.skif.exception.ImplementationException;
 import no.statkart.skif.exception.ValidationException;
 import org.apache.http.client.utils.URIBuilder;
@@ -33,13 +33,14 @@ public class LandmalerregisterUtil {
      * @return Et set av den interne objekttypen LandmalerFraAAL
      */
     public static Set<LandmalerFraAAL> lagSetLandmalereFraAALFraJsonResponse(String responseJson) {
-        final ObjectMapper mapper = new ObjectMapper();
-        mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+        final JsonMapper mapper = JsonMapper.builder()
+            .disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
+            .build();
         try {
             final ArrayNode arrayNode = (ArrayNode) mapper.readTree(responseJson).get(URL_LANDMALERE_ARRAY);
             // opprett LandmalerDTO-objekter pr landmåler som returneres
             return Set.of(mapper.readValue(arrayNode.toString(), LandmalerFraAAL[].class));
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             throw new ImplementationException("Noe gikk galt med prosessering av landmåler-JSON", e);
         }
     }
