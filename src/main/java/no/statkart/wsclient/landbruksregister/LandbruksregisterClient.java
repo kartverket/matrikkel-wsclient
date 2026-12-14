@@ -1,15 +1,15 @@
 package no.statkart.wsclient.landbruksregister;
 
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.DeserializationFeature;
+import tools.jackson.databind.json.JsonMapper;
 import jakarta.ws.rs.core.UriBuilder;
 import no.statkart.wsclient.RetryUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.io.IOException;
 import java.io.InputStream;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -26,8 +26,9 @@ public class LandbruksregisterClient {
     private final String endpointURL;
     private final Supplier<String> tokenProvider;
     private final HttpClient httpClient = HttpClient.newHttpClient();
-    private final ObjectMapper objectMapper = new ObjectMapper()
-        .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+    private final JsonMapper objectMapper = JsonMapper.builder()
+        .disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
+        .build();
 
 
     public LandbruksregisterClient(
@@ -96,7 +97,7 @@ public class LandbruksregisterClient {
             return objectMapper.readValue(response.body(), new TypeReference<>() {
             });
 
-        } catch (IOException e) {
+        } catch (JacksonException e) {
             var errorMsg = "Exception ved les fra LDIR for matrikkelenhet id %s-%d/%d/%d; %s".formatted(kommunenr, gaardsnr, bruksnr, festenr, e.getMessage());
             throw new RuntimeException(errorMsg, e);
         }

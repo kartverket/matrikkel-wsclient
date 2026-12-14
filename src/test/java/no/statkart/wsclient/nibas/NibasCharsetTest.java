@@ -1,6 +1,6 @@
 package no.statkart.wsclient.nibas;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import mockwebserver3.MockResponse;
 import mockwebserver3.MockWebServer;
 import no.kartverket.nibas.api.v1.api.V1FylkerApi;
@@ -52,7 +52,7 @@ public class NibasCharsetTest {
     private static MockResponse mockResponse(int statusCode, Object value) throws Exception {
         return new MockResponse.Builder()
             .code(statusCode)
-            .body(new Buffer().write(new ObjectMapper().writeValueAsString(value).getBytes(StandardCharsets.UTF_8)))
+            .body(new Buffer().write(JsonMapper.builder().build().writeValueAsString(value).getBytes(StandardCharsets.UTF_8)))
             .build();
     }
 }

@@ -148,8 +148,9 @@ dependencies {
 
     implementation 'org.apache.httpcomponents:httpclient:4.5.14'
     implementation 'org.apache.httpcomponents:httpmime:4.5.14'
-    implementation 'com.fasterxml.jackson.core:jackson-databind'
-    implementation(platform('com.fasterxml.jackson:jackson-bom:2.23.0')) //For å få samme versjon som matrikkelen
+    implementation 'tools.jackson.core:jackson-databind'
+    implementation 'com.fasterxml.jackson.core:jackson-annotations' // annotasjoner beholder com.fasterxml-pakken i Jackson 3
+    implementation(platform('tools.jackson:jackson-bom:3.3.0'))
 
     testImplementation 'org.testng:testng:7.12.0'
     testImplementation 'org.assertj:assertj-core:3.27.7'
@@ -161,7 +162,6 @@ dependencies {
     // dependencies for koden OpenApi Generatoren genererer for Nibas API og Events API
     api 'io.swagger:swagger-annotations:1.6.17'
     implementation 'org.openapitools:jackson-databind-nullable:0.2.13'
-    implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310'
     testImplementation("com.squareup.okhttp3:mockwebserver:5.5.1")
 }
 
@@ -453,7 +453,7 @@ def updateOpenApiNativeTemplate = tasks.register('updateOpenApiNativeTemplate', 
     description = 'Updates the customized OpenAPI Generator native Java template from upstream.'
     inputs.file 'scripts/update-openapi-native-template.sh'
     inputs.property 'openApiGeneratorVersion', openApiGeneratorVersion
-    outputs.file "${openApiGeneratorTemplateDir}/libraries/native/api.mustache"
+    outputs.file "${openApiGeneratorTemplateDir}/api.mustache"
     commandLine 'sh', 'scripts/update-openapi-native-template.sh', openApiGeneratorVersion
 }
 
@@ -476,6 +476,7 @@ task generateNibasApiModel(type: org.openapitools.generator.gradle.plugin.tasks.
         openApiNullable       : "true",
         enumUnknownDefaultCase: "true",
         useJakartaEe: "true",
+        useJackson3           : "true",
     ]
 }
 
@@ -508,6 +509,7 @@ task generateNibasEventsApiModel(type: org.openapitools.generator.gradle.plugin.
         openApiNullable       : "true",
         enumUnknownDefaultCase: "true",
         useJakartaEe: "true",
+        useJackson3           : "true",
     ]
 }
 

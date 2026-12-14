@@ -1,8 +1,8 @@
 package no.statkart.wsclient.brreg.kontaktinformasjon;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.DeserializationFeature;
+import tools.jackson.databind.json.JsonMapper;
 import com.google.common.io.CharStreams;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -61,7 +61,9 @@ public class KontaktinformasjonClient {
     private static final int HTTP_BAD_REQUEST = 400;
     Logger logger = LoggerFactory.getLogger(KontaktinformasjonClient.class);
 
-    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final JsonMapper objectMapper = JsonMapper.builder()
+        .disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
+        .build();
     private final HttpClient httpClient = HttpClient.newHttpClient();
     private final String endpointURL;
 
@@ -71,7 +73,6 @@ public class KontaktinformasjonClient {
     public KontaktinformasjonClient(String endpointURL) {
         var baseEndpoint = endpointURL != null ? endpointURL : "https://data.brreg.no:443/enhetsregisteret/api/matrikkelenhet";
         this.endpointURL = baseEndpoint + "?matrikkelenhetid=";
-        this.objectMapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
     }
 
     /**
@@ -109,7 +110,7 @@ public class KontaktinformasjonClient {
                 .sorted()
                 .collect(Collectors.toList());
 
-        } catch (InterruptedException | IOException e) {
+        } catch (InterruptedException | IOException | tools.jackson.core.JacksonException e) {
             throw new RuntimeException(e);
         }
     }
