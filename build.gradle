@@ -2,7 +2,7 @@ plugins {
     id 'java-library'
     id 'idea'
     id 'maven-publish'
-    id 'sktools.xjc' version '8.2026.11.16-13.11-fabbab4'
+    id 'sktools.xjc' version '8.2026.12.09-12.54-f6cdf19'
     id 'org.openapi.generator' version '7.28.0' //Fom 7.11.0 er det feil i opeenapi-genereringa,
     // se https://github.com/OpenAPITools/openapi-generator/issues/20556
     // Denne gjør at æøå ødelegges i kretsnavn hentet fra Nibas.
@@ -137,7 +137,7 @@ dependencies {
     implementation 'com.sun.xml.ws:jaxws-rt:' + jaxwsVersion //bruker Sun/Oracle JAXWS Stack
 
     api 'no.statkart.skif:skif-service-common:' + skifVersion
-    api 'joda-time:joda-time:2.15.1'
+    api 'joda-time:joda-time:2.15.2'
     api 'jakarta.jws:jakarta.jws-api:3.0.0'
     api 'jakarta.xml.bind:jakarta.xml.bind-api'
     api 'jakarta.xml.ws:jakarta.xml.ws-api'
@@ -149,7 +149,7 @@ dependencies {
     implementation 'org.apache.httpcomponents:httpclient:4.5.14'
     implementation 'org.apache.httpcomponents:httpmime:4.5.14'
     implementation 'com.fasterxml.jackson.core:jackson-databind'
-    implementation(platform('com.fasterxml.jackson:jackson-bom:2.23.0')) //For å få samme versjon som matrikkelen
+    implementation(platform('com.fasterxml.jackson:jackson-bom:2.23.1')) //For å få samme versjon som matrikkelen
 
     testImplementation 'org.testng:testng:7.12.0'
     testImplementation 'org.assertj:assertj-core:3.27.7'
